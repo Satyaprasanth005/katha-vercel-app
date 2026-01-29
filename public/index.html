@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Katha Records</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="header-left">
+    <div class="app-icon">🌾</div>
+    <div>
+      <div class="title">Katha Records</div>
+      <div class="subtitle">Farmer & Land Information</div>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <button class="icon-btn" onclick="downloadExcel()">⬇ Excel</button>
+    <button class="icon-btn" onclick="downloadPDF()">⬇ PDF</button>
+    <button class="icon-btn" onclick="refreshApp()">🔄</button>
+  </div>
+</header>
+
+<div class="app">
+
+  <div class="search-box">
+    <input id="kathaInput" placeholder="Enter Khatha No" />
+    <button onclick="searchKatha()">Search</button>
+  </div>
+
+  <div id="dataForm" class="hidden card">
+
+    <div class="card-header">
+      <span>📋 Record Details</span>
+      <button class="back-btn" onclick="goBack()">⬅ Back</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">👤 Farmer Details</div>
+      <div id="farmerFields"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌱 Land Details</div>
+      <div id="landFields"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌾 Crop Details</div>
+      <div id="cropFields"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📝 Other Information</div>
+      <div id="otherFields"></div>
+    </div>
+
+    <button class="save-btn" onclick="saveData()">Save</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
